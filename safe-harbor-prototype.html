@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Safe Harbor Prototype</title>
+<style>
+:root{--t:#0F766E;--c:#F9F6F0;--s:#E6EDE8;--i:#1F2937;--a:#D97706;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0F2E2B;color:var(--i);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+header{display:flex;gap:20px;justify-content:center;align-items:center;flex-wrap:wrap;padding:14px;color:#fff}
+header h1{font:600 20px var(--serif)}
+#stage{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:28px}
+aside{width:230px;color:#cfe3df;font-size:14px}
+aside button{display:block;width:100%;text-align:left;background:none;border:1px solid #ffffff30;color:#fff;border-radius:10px;padding:10px;margin:8px 0}
+#wrap{flex:none}
+#phone{width:390px;height:844px;background:var(--c);border-radius:46px;box-shadow:0 0 0 10px #071715,0 30px 60px #0008;overflow:hidden;display:flex;flex-direction:column;position:relative;transform-origin:top left}
+#right{width:280px;min-height:100px}
+.note{display:flex;gap:10px;background:#fff;border-radius:12px;padding:10px;font-size:13px;position:absolute;width:280px}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:5}
+.status{display:flex;justify-content:space-between;padding:14px 30px 6px;font-weight:600;font-size:14px}
+#scroll{flex:1;overflow-y:auto;padding:12px 20px 24px}
+.fade{animation:f .25s}@keyframes f{from{opacity:0}}
+h2{font:600 26px/1.2 var(--serif);margin:6px 0 12px}h3{font:600 18px var(--serif)}
+p{margin:6px 0}.m{color:#5b6673;font-size:14px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;border:1px solid var(--s)}
+.sage{background:var(--s);border:0}
+.btn{display:block;width:100%;min-height:50px;border-radius:14px;border:2px solid var(--t);background:var(--t);color:#fff;font-weight:600;margin-top:10px;padding:8px}
+.alt{background:transparent;color:var(--t)}
+.link{background:none;border:0;text-decoration:underline;color:#5b6673;font-size:14px;padding:10px 0}
+.tag{display:inline-block;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;margin:3px 4px 3px 0}
+.fard{background:var(--t);color:#fff}.cult{background:#e5e7eb;color:#4b5563}.var{background:#fde9c8;color:#8a4b05}.sun{background:var(--s);color:#0b5a54}
+.badge{display:flex;gap:6px;align-items:center;color:var(--t);font-size:12px;font-weight:600;margin-top:8px}
+.row{display:flex;gap:12px;align-items:center}.row>.g{flex:1}
+.av{width:48px;height:48px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.bar{height:10px;background:var(--s);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--t);transition:width .4s}
+.tl{border-left:3px solid var(--s);margin-left:8px;padding-left:18px}.tl .card{position:relative}
+.tl .card:before{content:"";position:absolute;left:-28px;top:20px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #a8b8b0}
+.tl .done:before{background:var(--t);border-color:var(--t)}.tl .now:before{border-color:var(--a)}
+.back{position:sticky;top:-12px;z-index:2;display:block;width:100%;text-align:left;min-height:46px;border:0;background:var(--c);color:var(--t);font-weight:600}
+.full{all:unset;display:block;width:100%;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.tile{border:2px solid transparent;background:var(--s);border-radius:10px;height:48px;font-weight:700}.tile.on{border-color:var(--a);background:#fff}.tile.ok{background:var(--t);color:#fff}
+.video{width:100%;height:150px;border:0;border-radius:16px;background:linear-gradient(160deg,#155e57,#0F2E2B);color:#fff;display:grid;place-items:center;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:1px solid var(--t);background:#fff;border-radius:30px;padding:9px 13px;font-size:14px;color:var(--t)}.chip.on{background:var(--t);color:#fff}
+.msg{max-width:82%;padding:10px 13px;border-radius:16px;background:var(--s);margin:8px 0}.msg.me{background:var(--t);color:#fff;margin-left:auto}
+.in{flex:1;min-width:0;border:1px solid #cbd5d0;border-radius:14px;padding:12px}
+.foot{font-size:11px;text-align:center;color:#7b857f;padding:4px}
+nav{display:flex;border-top:1px solid var(--s);background:#fff;padding:6px 4px 18px}
+nav button{flex:1;background:none;border:0;font-size:11px;min-height:52px;color:#6b7280}nav button.on{color:var(--t);font-weight:700}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto}
+.sw{width:64px;height:36px;border-radius:20px;border:0;background:#9ca3af;position:relative;flex:none}.sw:after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff}.sw.on{background:var(--t)}.sw.on:after{left:32px}
+.veil{position:absolute;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:3}.sheet{background:var(--c);border-radius:24px 24px 0 0;padding:22px;width:100%;max-height:80%;overflow:auto}
+#toast{position:absolute;bottom:110px;left:20px;right:20px;background:var(--i);color:#fff;border-radius:12px;padding:12px;text-align:center;z-index:6;display:none}
+.push{position:absolute;top:44px;left:12px;right:12px;background:#fffffff5;border-radius:16px;padding:12px;box-shadow:0 8px 24px #0004;z-index:4;animation:d 4s forwards}
+@keyframes d{0%{transform:translateY(-160%)}10%,85%{transform:none}100%{transform:translateY(-160%);visibility:hidden}}
+.exit{position:relative;overflow:hidden;background:#b91c1c;border-color:#b91c1c;touch-action:none;user-select:none}
+.exit:active:before{content:"";position:absolute;inset:0;background:#0004;animation:h .7s linear forwards}@keyframes h{from{right:100%}to{right:0}}
+@media(max-width:980px){#stage{flex-direction:column;align-items:center}.note{position:static;margin-bottom:8px}#lines{display:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+</style></head><body>
+<header><h1>Safe Harbor Prototype - Click to Navigate</h1><label><input type="checkbox" id="pm"> Presentation Mode</label></header>
+<div id="stage">
+<aside><b>3-minute presentation path</b><div id="path"></div><p id="cap"></p></aside>
+<div id="wrap"><div id="phone"></div></div>
+<div id="right"></div><svg id="lines"></svg>
+</div>
+<script>
+const $=s=>document.querySelector(s),phone=$('#phone');
+const fresh=()=>({screen:'entry',discreet:false,blank:false,open:1,step:0,ticks:[],msgs:[[0,"Wa'alaikumussalam Josh. Three weeks already. No rush on anything, okay?"],[1,"Thanks bro. Honestly a bit nervous. My family doesn't know yet."],[0,"That's very normal. You choose when to share. We can plan it together, and your safety comes first."]],filters:[],hist:[],joined:[],done:[0,1],road:2,sheet:null});
+let S=fresh(),last='',push=false,timer,tt;
+const I={Home:'M3 11l9-8 9 8M5 10v10h14V10',Journey:'M6 20c12 0 0-16 12-16M6 20h.01M18 4h.01',Buddy:'M9 11a4 4 0 100-8 4 4 0 000 8M2 21c0-8 14-8 14 0M17 4a4 4 0 010 7M18 15c3 1 4 3 4 6',Circles:'M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11M12 12a2 2 0 100-4 2 2 0 000 4','Safe Harbor':'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'};
+const ic=d=>`<svg class="ic" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+const btn=(a,t,c='',x='')=>`<button class="btn ${c}" data-a="${a}" ${x}>${t}</button>`;
+const tag={F:'<span class="tag fard">FARD - Obligatory</span>',C:'<span class="tag cult">CULTURE - Not required to change overnight</span>',V:'<span class="tag var">VARIES BY MADHAB</span>',S:'<span class="tag sun">SUNNAH - Recommended</span>'};
+const ver=(src)=>`<div class="badge">✓ Scholar-verified • Source: ${src}</div>`;
+
+const phases=[
+['Week 1','Emotional grounding, Shahada meaning, Wudu basics','Completed','done','F',[['F','Shahada: what you affirmed'],['F','Wudu basics'],['C','Grounding: settle in at your own pace']],'Qur’an 47:19, 5:6'],
+['Week 2-4','Al-Fatihah and Maghrib prayer, step by step','In progress, 60%','now','FV',[['F','Al-Fatihah in prayer'],['F','Maghrib: 3 rak‘ahs'],['V','Hand placement and recitation details']],'Sahih al-Bukhari 756'],
+['Month 2','Halal food, family dinners, work breaks','Opens when you’re ready','','FC',[['F','Halal food basics'],['C','Family dinners: keeping ties warmly'],['F','Fitting prayer into work breaks']],'Qur’an 2:168, 31:15'],
+['Month 4','Preparing for your first Ramadan','Opens early if Ramadan is near','','FC',[['F','Fasting and who is excused'],['C','Raya customs']],'Qur’an 2:183-185']];
+
+const steps=[['Intention and Bismillah','Make the intention quietly in your heart, then say Bismillah.','V'],['Hands, mouth, nose','Wash your hands, rinse your mouth, then your nose.','SV'],['Face','Wash your whole face, hairline to chin, ear to ear.','F'],['Arms','Wash right then left, up to and including the elbows.','F'],['Head and ears','Wipe your head with wet hands (how much varies), then your ears.','FV'],['Feet','Wash right then left, including ankles and between toes.','F']];
+
+const road=[['Register Shahadah with State Council (MAIS / JAWI / JAIS)',['MyKad','Passport photos','2 Muslim witnesses'],'You live in Kuala Lumpur, so your office is JAWI (Federal Territories). MAIS / JAIS serve Selangor.'],['Get official copy of registration',['Registration slip','MyKad']],['Update religion on MyKad at JPN',['Conversion certificate','Current MyKad','JPN fee (check at counter)'],'Your MyKad will show “Islam” and family may see it. Talk to Abu about timing and safety first.'],['Apply for Baitulmal Asnaf Muallaf assistance',['Conversion certificate','MyKad','Proof of income and expenses']],['Understand faraid / marriage rules',['Your questions, written down','Family details'],'Refer to a Jabatan Agama officer. This is not legal advice.']];
+
+const circles=[['New Muslim Brothers Circle','Sat 10am','Masjid Al-Hidayah',2,'Male only','English Malay'],['Muallaf Class (English)','Sun 9am','Community Centre',4,'Mixed, separate seating','English'],['Friday Buddy Meetup','Fri after Jumu’ah','Masjid Al-Hidayah',2,'Male only','English Malay']];
+
+const help=[['Family conflict / unsafe at home','Verified NGO and shelter coordinator','You won’t be asked to confront anyone. A coordinator helps you plan a safe next step.'],['Financial cutoff / housing','Zakat Asnaf Muallaf aid','In KL, ask Baitulmal MAIWP about muallaf assistance. Eligibility is assessed case by case.'],['Emotional distress','Support line and mentor escalation','You’re not weak for finding this hard. Talk to a trained listener, or ask Abu to reach out.']];
+
+const V={
+entry:()=>`<div style="text-align:center;padding-top:60px"><div style="color:var(--t);transform:scale(3);margin-bottom:56px">${ic('M12 7v14M12 7a2 2 0 100-4 2 2 0 000 4M5 13c0 11 14 11 14 0M8 11h8')}</div><h2 style="font-size:36px">Safe Harbor</h2><p>You don’t have to do this alone.</p><p class="m">For Muallaf (New Muslims)</p><div class="card" data-n="gate"><h3>Is it safe to show Islamic content right now?</h3>${btn('safe','Yes, I’m safe')}${btn('hide','Not right now - use discreet mode','alt')}</div></div>`,
+home:()=>`<h2>Assalamualaikum, Josh.</h2><p class="m">Day 21 of your journey.</p>
+<div class="card" data-n="today"><p class="m">Today’s small step</p><h3>Wudu - 3 minutes</h3>${ver('Qur’an 5:6')}${btn('go:lesson','Start')}</div>
+<div class="card" data-n="next"><h3>Your buddy check-in is due</h3><div class="row" style="margin-top:10px"><div class="av">AB</div><div class="g"><b>Abu</b><div class="m">Whenever you’re ready</div></div></div>${btn('go:buddy','Say hello','alt')}</div>
+<div class="card sage"><b>Brothers Circle tomorrow, 10am</b><p class="m">Male only • Masjid Al-Hidayah</p><button class="link" data-a="go:circles">See circles</button></div>
+<div class="card" data-n="admin"><h3>My Malaysia Roadmap</h3><p class="m">${S.done.length} of 5 steps done</p>${btn('go:roadmap','Open roadmap','alt')}</div>`,
+journey:()=>`<h2>Your first 120 days</h2><div class="card sage" data-n="calm">You don’t need to change your name or clothing overnight.</div><div class="tl">${phases.map((p,i)=>`<div class="card ${p[3]}" ${i==1?'data-n="pace"':''}><button class="full" data-a="open:${i}" aria-expanded="${S.open==i}"><p class="m">${p[0]} • ${p[2]}${i>1?' (locked)':''}</p><h3>${p[1]}</h3><div ${i==1?'data-n="tags"':''}>${[...p[4]].map(k=>tag[k]).join('')}</div></button>${i==1?'<div class="bar"><i style="width:60%"></i></div>':''}${i<=1&&S.open==i?p[5].map(x=>`<p>${x[1]}<br>${tag[x[0]]}</p>`).join('')+ver(p[6])+(i==1?btn('go:lesson','Open Beginner Wudu Guide'):''):''}</div>`).join('')}</div>${btn('go:roadmap','My Malaysia Roadmap','alt')}`,
+lesson:()=>{const s=steps[S.step],ok=S.ticks.includes(S.step);return`<h2>Beginner Wudu Guide</h2><div class="tiles" data-n="steps">${steps.map((x,i)=>`<button class="tile ${S.ticks.includes(i)?'ok':''} ${i==S.step?'on':''}" data-a="step:${i}" aria-label="Step ${i+1}">${S.ticks.includes(i)?'✓':i+1}</button>`).join('')}</div>
+<button class="video" data-a="toast:Video available in the full version">${ic('M8 5l11 7-11 7z')}<span>Watch step ${S.step+1}</span></button>
+<div class="card"><p class="m">Step ${S.step+1} of 6</p><h3>${s[0]}</h3><p>${s[1]}</p>${[...s[2]].map(k=>tag[k]).join('')}${ver('Qur’an 5:6 and Sunnah')}<button class="link" data-a="tick">${ok?'✓ Ticked. Tap to undo':'☐ I practised this step'}</button></div>
+<div class="row">${S.step?btn('prev','Previous','alt'):''}${btn('next',S.step<5?'Next':'Finish')}</div><p class="m">${S.ticks.length} of 6 ticked. Go as slowly as you like.</p>`},
+buddy:()=>`<h2>Your buddy</h2><div class="card" data-n="mentor"><div class="row"><div class="av">AB</div><div><h3>Abu, 28, Male</h3><div class="m">Kuala Lumpur • Malay / English<br>Mentor since 2023</div></div></div><div class="badge">✓ Vetted by Masjid & NGO ✓ Background-checked</div></div>
+<div class="card sage" data-n="match"><b>Why matched</b><p>Matched on gender, language, age group, and locality.</p><p class="m">Same-gender matching always. Code of conduct applies.</p></div>
+<p class="m">🔒 End-to-end encrypted (mock)</p>${S.msgs.map(m=>`<div class="msg ${m[0]?'me':''}">${m[1]}</div>`).join('')}
+<div class="chips" data-n="chips">${['How was Jumu’ah?','I’m nervous about family dinner','Can you check my wudu?'].map(c=>`<button class="chip" data-a="say:${c}">${c}</button>`).join('')}</div>
+<div class="row"><input class="in" id="inp" aria-label="Message" placeholder="Message Abu"><button class="chip on" data-a="send">Send</button></div>
+${btn('sheet:new','Request new buddy','alt')}<button class="link" data-a="sheet:report">Report / Safety</button>`,
+safe:()=>`<h2>Safe Harbor</h2><div class="card" data-n="discreet"><div class="row"><div class="g"><b>Discreet mode: OFF</b><div class="m">Disguise this app as Notes</div></div><button class="sw" role="switch" aria-checked="false" aria-label="Discreet mode" data-a="toggle"></button></div></div><p class="m">Toggle this for hostile household safety</p><h3 style="margin-top:18px">I need help now</h3><div data-n="triage">${help.map((h,i)=>`<button class="card full" data-a="sheet:${i}" style="border-left:6px solid var(--a);margin:10px 0;padding:14px;background:#fff;border-radius:14px;box-sizing:border-box"><b>${h[0]}</b><br><span class="m">${h[1]}</span><br><span class="tag sun">✓ Verified partner</span><span class="tag cult">Confidential</span></button>`).join('')}</div>`,
+circles:()=>{const f=S.filters,list=circles.map((c,i)=>[c,i]).filter(([c])=>f.every(k=>k=='Near me'?c[3]<=3:c[5].includes(k)));return`<h2>Circles near you</h2><p class="m">Showing brothers' circles for your profile. Female users see female-only circles.</p><div class="chips">${['English','Malay','Near me'].map(k=>`<button class="chip ${f.includes(k)?'on':''}" aria-pressed="${f.includes(k)}" data-a="filter:${k}">${k}</button>`).join('')}</div>${list.map(([c,i])=>`<div class="card" data-n="${i?'':'local'}"><div class="row"><div style="color:var(--a)">${ic(I.Circles)}</div><div class="g"><h3>${c[0]}</h3><div class="m">${c[1]} • ${c[2]} (${c[3]}km)</div></div></div><span class="tag var">${c[4]}</span>${btn('join:'+i,S.joined.includes(i)?'Joined ✓':'Join',S.joined.includes(i)?'':'alt')}</div>`).join('')||'<p>No circles match. Remove a filter to see more.</p>'}`},
+roadmap:()=>`<h2>Your Malaysia Steps</h2><p>We will guide you, step by step.</p><div data-n="progress"><b>${S.done.length} of 5 done</b><div class="bar"><i style="width:${S.done.length*20}%"></i></div></div>${road.map((r,i)=>{const d=S.done.includes(i);return`<div class="card" ${i==2?'data-n="mykad"':''}><div class="row" style="align-items:flex-start"><input type="checkbox" style="width:28px;height:28px;accent-color:#0F766E" data-a="done:${i}" ${d?'checked':''} aria-label="${r[0]}"><button class="full g" data-a="road:${i}" aria-expanded="${S.road==i}"><b>${i+1}. ${r[0]}</b><br><span class="tag ${d?'fard':i==2?'var':'cult'}">${d?'Done':i==2?'In progress':'To do'}</span></button></div>${S.road==i?`<p class="m"><b>What to bring</b><br>• ${r[1].join('<br>• ')}</p>${r[2]?`<p style="color:#8a4b05">${r[2]}</p>`:''}<p class="m">Informational guide only, not legal advice. Always confirm with your state council.</p>`:''}</div>`}).join('')}`};
+
+function backBtn(){const to=S.hist.at(-1)||{lesson:'journey',roadmap:'home'}[S.screen];return to?`<button class="back" data-a="back">‹ Back to ${{home:'Home',journey:'Journey',lesson:'Lesson',buddy:'Buddy',circles:'Circles',safe:'Safe Harbor',roadmap:'Roadmap'}[to]}</button>`:''}
+
+function sheet(){const k=S.sheet;if(k==null)return'';let h=help[k],body=h?`<h3>${h[0]}</h3><span class="tag sun">✓ Verified partner</span><span class="tag cult">Confidential</span><p>${h[2]}</p><p class="m">Illustrative contact: +60 3-0000 0000</p>${btn('toast:Prototype only. No call is placed.','Call')}${btn('toast:Prototype only. No message is sent.','WhatsApp','alt')}${k==2?btn('toast:Abu would be asked to check on you (mock).','Ask Abu to reach out','alt'):''}<p style="color:#8a4b05">In immediate danger? Call 999.</p>`
+:k=='new'?`<h3>Request a new buddy</h3><p>No reason needed, and it’s not rude. Your new match will also be a brother.</p>${btn('toast:Request noted (mock).','Send request')}`
+:`<h3>Report / Safety</h3><p>Reports go to a safeguarding officer, not your mentor.</p>${btn('toast:Report recorded (mock).','Report a concern')}`;return`<div class="veil"><div class="sheet" role="dialog">${body}<button class="link" data-a="close">Close</button></div></div>`}
+
+function notes(){if(S.blank)return`<button data-a="wake" style="flex:1;border:0;background:#111827;color:#fff;font-size:64px">9:41<div style="font-size:16px">Thursday</div></button>`;
+return`${push?'<div class="push"><b>Notes</b><br>Reminder: buy milk and eggs</div>':''}<div class="status"><span>9:41</span><span>5G 82%</span></div><div id="scroll" style="background:#fff"><div class="row"><h2 class="g">Notes</h2><span class="m">Sync</span><button class="sw" data-n="toggle" role="switch" aria-label="Sync" data-a="toggle"></button></div>
+<div class="card" data-n="decoy"><h3>Grocery list</h3><p>☐ Eggs<br>☐ Rice 5kg<br>☑ Milk<br>☐ Dish soap<br>☐ Bananas</p></div><div class="card"><h3>Weather</h3><p>Kuala Lumpur, 31°C. Showers in the afternoon. Bring an umbrella.</p></div><div class="card"><h3>To do</h3><p>Pay phone bill<br>Return parcel</p></div>
+<button class="btn exit" data-n="exit" id="exit">Hold to exit quickly</button></div><div class="foot">Prototype for INFO 4304 - Mock data only</div>`}
+
+const notesText={gate:'Safety is asked before any religious content appears.',today:'One small, 3-minute action. No streaks, no guilt.',next:'Human connection is the next step, not more content.',admin:'Real Malaysian logistics, one tap from Home.',calm:'Explicitly removes pressure to change everything at once.',pace:'Core innovation: a paced 120-day path that limits overwhelm.',tags:'Separates obligation from culture and madhab differences.',steps:'Interactive, scholar-verified micro-lesson.',mentor:'Vetted peer mentor, an older brother rather than a lecturer.',match:'Transparent, same-gender matching.',chips:'Prompts remove the blank-chat barrier.',discreet:'One switch disguises the whole app.',triage:'Three real-world crises routed to human help.',toggle:'Disguised as “Sync”, this returns to Safe Harbor.',decoy:'Believable decoy: no Islamic words or icons.',exit:'Press and hold to jump to a lock screen.',local:'Offline community, filtered by gender, language and distance.',progress:'Progress without pressure.',mykad:'Warns that updating MyKad may reveal conversion to family.'};
+
+function render(){const key=S.discreet?'notes':S.screen,old=$('#scroll'),y=old&&key==last?old.scrollTop:0;
+if(S.discreet)phone.innerHTML=notes();else{const tab={home:'Home',journey:'Journey',lesson:'Journey',buddy:'Buddy',circles:'Circles',safe:'Safe Harbor',roadmap:'Home'}[S.screen];
+phone.innerHTML=`<div class="status"><span>9:41</span><span>5G 82%</span></div><div id="scroll" class="${key!=last?'fade':''}">${backBtn()}${V[S.screen]()}</div><div class="foot">Prototype for INFO 4304 - Mock data only</div>${tab?`<nav>${Object.keys(I).map(n=>`<button class="${n==tab?'on':''}" data-a="go:${n=='Safe Harbor'?'safe':n.toLowerCase()}">${ic(I[n])}${n}</button>`).join('')}</nav>`:''}${sheet()}`}
+phone.insertAdjacentHTML('beforeend','<div id="toast" role="status"></div>');
+last=key;document.title=S.discreet?'Notes':'Safe Harbor Prototype';
+$('#scroll')&&($('#scroll').scrollTop=y,$('#scroll').onscroll=annotate);
+$('#cap').innerHTML=S.discreet?'Toggle this for hostile household safety<button data-a="toggle">Turn discreet mode off</button>':'';
+const ex=$('#exit');if(ex){const stop=()=>clearTimeout(timer),go=()=>{S.blank=true;push=false;render()};ex.onpointerdown=()=>timer=setTimeout(go,700);ex.onpointerup=ex.onpointerleave=ex.onpointercancel=stop;ex.onclick=e=>e.detail||go()}
+annotate()}
+
+function annotate(){const r=$('#right'),l=$('#lines');r.innerHTML=l.innerHTML='';r.style.visibility=$('#pm').checked?'visible':'hidden';if(!$('#pm').checked)return;
+const st=$('#stage').getBoundingClientRect(),sc=$('#scroll');if(!sc)return;const v=sc.getBoundingClientRect(),wide=innerWidth>980;let n=0,bottom=0;
+phone.querySelectorAll('[data-n]').forEach(el=>{const t=notesText[el.dataset.n],b=el.getBoundingClientRect(),py=b.top+Math.min(b.height/2,24);if(!t||py<v.top||py>v.bottom)return;
+const d=document.createElement('div');d.className='note';d.innerHTML=`<span class="num">${++n}</span><span>${t}</span>`;r.append(d);if(!wide)return;
+const x=r.getBoundingClientRect().left-st.left,top=Math.max(bottom,py-st.top-22),ex=b.right-st.left-8,ey=py-st.top;d.style.cssText=`left:${x}px;top:${top}px`;bottom=top+d.offsetHeight+8;
+l.innerHTML+=`<path d="M${ex} ${ey}L${x} ${top+22}" stroke="#D97706" stroke-width="2" stroke-dasharray="5 4" fill="none"/><circle cx="${ex}" cy="${ey}" r="11" fill="#D97706"/><text x="${ex}" y="${ey+4}" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">${n}</text>`})}
+
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2200)}
+function say(t){t=t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');S.msgs.push([1,t]);const s=S;setTimeout(()=>{s.msgs.push([0,/dinner/.test(t)?'I get it. Let’s plan it together. You don’t have to announce anything tonight.':/wudu/.test(t)?'Sure. We can go through it at the masjid, no judging.':'Thanks for sharing. I’m here. Want to talk more?']);if(s===S){render();down()}},900)}
+const down=()=>{const s=$('#scroll');S.screen=='buddy'&&!S.discreet&&$('#inp').scrollIntoView({block:'center'})};
+const flip=(a,v)=>a.includes(v)?a.splice(a.indexOf(v),1):a.push(v);
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const[a,...rest]=el.dataset.a.split(':'),v=rest.join(':'),n=+v;
+if(a=='toast')return toast(v);
+if(a=='back')S.screen=S.hist.pop()||(S.screen=='lesson'?'journey':'home');
+if(a=='go'){if(el.closest('nav'))S.hist=[];else S.hist.push(S.screen);S.screen=v;S.sheet=null}
+if(a=='safe')S.screen='home';
+if(a=='hide'){S.screen='safe';S.discreet=true;push=true}
+if(a=='toggle'){S.discreet=!S.discreet;push=S.discreet;S.blank=false;S.sheet=null}else push=false;
+if(a=='hide')push=true;
+if(a=='wake')S.blank=false;
+if(a=='open'&&n<=1)S.open=S.open==n?-1:n;
+if(a=='step')S.step=n;
+if(a=='tick')flip(S.ticks,S.step);
+if(a=='prev')S.step--;
+let msg=a=='open'&&n>1?'Opens when you’re ready — one step at a time.':'';
+if(a=='next'){S.ticks.includes(S.step)||S.ticks.push(S.step);if(S.step<5)S.step++;else msg='Lesson complete. Alhamdulillah, well done.'}
+if(a=='say')say(v);
+if(a=='send'){const t=$('#inp').value.trim();if(!t)return;say(t)}
+if(a=='sheet')S.sheet=isNaN(v)?v:n;
+if(a=='close')S.sheet=null;
+if(a=='filter')flip(S.filters,v);
+if(a=='join')flip(S.joined,n);
+if(a=='done')flip(S.done,n);
+if(a=='road')S.road=S.road==n?-1:n;
+if(a=='tour'){const d=S.done;S=n?Object.assign(S,{discreet:false,blank:false,sheet:null,hist:[],screen:['entry','journey','buddy','safe','roadmap'][n]}):fresh()}
+render();if(a=='say'||a=='send')down();if(msg)toast(msg)});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='inp')phone.querySelector('[data-a=send]').click()});
+
+$('#path').innerHTML=['1. Open the app (restart)','2. Paced journey','3. Mentor','4. Discreet mode','5. Malaysia roadmap'].map((t,i)=>`<button data-a="tour:${i}">${t}</button>`).join('');
+function fit(){const k=Math.max(.6,Math.min(1,(innerHeight-100)/864));phone.style.transform=`scale(${k})`;$('#wrap').style.cssText=`width:${390*k}px;height:${844*k}px;margin:10px 0 20px`;annotate()}
+$('#pm').onchange=annotate;addEventListener('resize',fit);
+render();fit();
+phone.addEventListener('animationend',annotate);
+</script></body></html>
